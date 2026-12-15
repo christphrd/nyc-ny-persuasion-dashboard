@@ -423,32 +423,46 @@ function App() {
             </tbody>
           </table>
         </div>
-        <div className="print-only">
-          <table className="data">
+        <div className="print-only crosstab-print-wrap">
+          <table className="data crosstab-print">
             <thead>
               <tr>
                 <th>Family</th>
                 <th>Group</th>
-                <th>Favorable</th>
-                <th>Unfavorable</th>
-                <th>DK / no opinion</th>
-                <th>Net</th>
+                <th className="num">Favorable</th>
+                <th className="num">Unfavorable</th>
+                <th className="num">DK / no opinion</th>
+                <th className="num">Net</th>
               </tr>
             </thead>
             <tbody>
-              {aocCuts.map((c) => (
-                <tr key={`print-${c.id}`}>
-                  <td>{c.family}</td>
-                  <td>{c.label}</td>
-                  <td>{c.fav}%</td>
-                  <td>{c.unfav}%</td>
-                  <td>{c.dk}%</td>
-                  <td className="mono">
-                    {c.net > 0 ? '+' : ''}
-                    {c.net}
-                  </td>
-                </tr>
-              ))}
+              {aocCuts.map((c, i) => {
+                const prev = aocCuts[i - 1]
+                const familyStart = !prev || prev.family !== c.family
+                const familySpan = familyStart
+                  ? aocBannerFamilies.find((f) => f.family === c.family)?.count ?? 1
+                  : 0
+                return (
+                  <tr
+                    key={`print-${c.id}`}
+                    className={familyStart ? 'family-start' : undefined}
+                  >
+                    {familyStart ? (
+                      <td className="family-cell" rowSpan={familySpan}>
+                        {c.family}
+                      </td>
+                    ) : null}
+                    <td>{c.label}</td>
+                    <td className="num">{c.fav}%</td>
+                    <td className="num">{c.unfav}%</td>
+                    <td className="num">{c.dk}%</td>
+                    <td className="num mono">
+                      {c.net > 0 ? '+' : ''}
+                      {c.net}
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>
