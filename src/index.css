@@ -700,8 +700,20 @@ table.crosstab .crosstab-net td {
     background: #eef6f2 !important;
   }
 
+  /* Allow discussion notes inside flip-block to paginate; keep the math strip together. */
   .flip-block {
+    break-inside: auto;
+  }
+
+  .flip-stats,
+  .flip-bar,
+  .switch-meter {
     break-inside: avoid;
+  }
+
+  .infographic figcaption .caption-callout {
+    font-size: 10.5pt;
+    color: #111 !important;
   }
 
   .flip-bar {
@@ -723,9 +735,16 @@ table.crosstab .crosstab-net td {
     background: #0a5244 !important;
   }
 
+  .infographic {
+    break-inside: avoid;
+  }
+
   .infographic img {
     max-width: 100%;
+    height: auto;
     break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .infographic figcaption {

@@ -108,7 +108,7 @@ function App() {
     return () => window.removeEventListener('afterprint', clear)
   }, [])
 
-  function handlePrint() {
+  async function handlePrint() {
     setAocFamily('All')
     setMapSort(null)
     document.body.classList.add('is-printing')
@@ -117,8 +117,30 @@ function App() {
     } else {
       document.body.classList.remove('print-with-visuals')
     }
+    // Lazy images below the fold often never fetch before print → blank PDFs.
+    const imgs = [
+      ...document.querySelectorAll<HTMLImageElement>('.infographic img'),
+    ]
+    await Promise.all(
+      imgs.map(async (img) => {
+        if (img.loading === 'lazy') img.loading = 'eager'
+        if (!img.complete || img.naturalWidth === 0) {
+          await new Promise<void>((resolve) => {
+            img.addEventListener('load', () => resolve(), { once: true })
+            img.addEventListener('error', () => resolve(), { once: true })
+            // Re-trigger fetch if the browser deferred it.
+            if (img.src) img.src = img.src
+          })
+        }
+        try {
+          await img.decode()
+        } catch {
+          /* still attempt print */
+        }
+      }),
+    )
     // Extra delay when baking static charts/map into the print layout.
-    window.setTimeout(() => window.print(), printIncludeVisuals ? 400 : 150)
+    window.setTimeout(() => window.print(), printIncludeVisuals ? 400 : 80)
   }
 
   const selected = mayor.by_ad.find((a) => a.ad === ad?.padStart(2, '0') || a.ad === ad)
@@ -330,11 +352,15 @@ function App() {
             </ResponsiveContainer>
           </div>
         </div>
-        <p className="caption" style={{ marginTop: 10 }}>
+        <p className="caption no-print" style={{ marginTop: 10 }}>
           Layout mirrors Siena crosstab banners: response rows × demographic columns (scroll
           horizontally on small screens).
         </p>
-        <div className="crosstab-scroll">
+        <p className="caption print-only">
+          AOC fav / unfav / DK / net for every published Siena group (print layout uses rows
+          so nothing is clipped off the page edge).
+        </p>
+        <div className="crosstab-scroll no-print">
           <table className="data crosstab">
             <thead>
               <tr className="crosstab-family">
@@ -394,6 +420,35 @@ function App() {
                   </td>
                 ))}
               </tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="print-only">
+          <table className="data">
+            <thead>
+              <tr>
+                <th>Family</th>
+                <th>Group</th>
+                <th>Favorable</th>
+                <th>Unfavorable</th>
+                <th>DK / no opinion</th>
+                <th>Net</th>
+              </tr>
+            </thead>
+            <tbody>
+              {aocCuts.map((c) => (
+                <tr key={`print-${c.id}`}>
+                  <td>{c.family}</td>
+                  <td>{c.label}</td>
+                  <td>{c.fav}%</td>
+                  <td>{c.unfav}%</td>
+                  <td>{c.dk}%</td>
+                  <td className="mono">
+                    {c.net > 0 ? '+' : ''}
+                    {c.net}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -863,8 +918,10 @@ function App() {
           <p>
             Nonpartisan, multilingual Election Day poll (n=1,268) in{' '}
             <strong>English, Arabic, Bengali, Chinese, Gujarati, Hindi, Korean, Punjabi,
-            Tagalog, Urdu, and Vietnamese</strong>. Full crosstab matrix not published—only
-            press toplines (
+            Tagalog, Urdu, and Vietnamese</strong>. Volunteers interviewed voters exiting
+            poll sites in <strong>Manhattan, Queens, Brooklyn, and the Bronx</strong>
+            —not Staten Island (not listed in the public release). Full crosstab matrix not
+            published—only press toplines (
             <a
               href="https://www.aaldef.org/press-release/2025-nyc-asian-american-exit-poll-asian-american-voters-favored-mamdani-cited-economy-as-most/"
               target="_blank"
@@ -888,7 +945,8 @@ function App() {
             <img
               src="/aaldef/asian-vote-share.jpg"
               alt="AALDEF/AAF chart: Asian American mayoral vote share — Mamdani 49.1%, Cuomo 33.8%"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
             />
             <figcaption>
               Exit-poll topline (~49% Mamdani) masks a large subgroup gap:{' '}
@@ -904,7 +962,8 @@ function App() {
             <img
               src="/aaldef/trump-to-mamdani.jpg"
               alt="AALDEF/AAF chart: 20% of 2024 Trump voters in the Asian exit poll backed Mamdani for mayor"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
             />
             <figcaption>
               2024 presidential recall → 2025 mayor: 20% of Trump voters in this Asian sample
@@ -915,7 +974,8 @@ function App() {
             <img
               src="/aaldef/top-issues.jpg"
               alt="AALDEF/AAF chart: top issues for Asian American voters — economy/jobs 50.2%, public safety 31.9%"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
             />
             <figcaption>
               Overall (multiple allowed): economy/jobs 50.2%, public safety 31.9%, democracy
