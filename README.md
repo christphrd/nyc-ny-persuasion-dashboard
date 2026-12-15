@@ -13,6 +13,18 @@ npm install
 npm run dev
 ```
 
+## Deploy (GitHub Pages)
+
+Pushes to `main` build and publish via Actions.
+
+Live site: https://christphrd.github.io/nyc-ny-persuasion-dashboard/
+
+```bash
+# local production build with the Pages base path
+GITHUB_PAGES=true npm run build
+npx vite preview
+```
+
 ## Data
 
 | Path | Contents |

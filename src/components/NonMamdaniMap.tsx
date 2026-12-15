@@ -34,7 +34,7 @@ export function NonMamdaniMap({ onSelectAd }: Props) {
       maxZoom: 16,
     }).addTo(map)
 
-    fetch('/ad_non_mamdani.geojson')
+    fetch(`${import.meta.env.BASE_URL}ad_non_mamdani.geojson`)
       .then((r) => r.json())
       .then((geo) => {
         L.geoJSON(geo, {

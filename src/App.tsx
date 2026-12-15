@@ -957,7 +957,7 @@ function App() {
         <div className="infographic-grid">
           <figure className="infographic">
             <img
-              src="/aaldef/asian-vote-share.jpg"
+              src={`${import.meta.env.BASE_URL}aaldef/asian-vote-share.jpg`}
               alt="AALDEF/AAF chart: Asian American mayoral vote share — Mamdani 49.1%, Cuomo 33.8%"
               loading="eager"
               decoding="async"
@@ -974,7 +974,7 @@ function App() {
           </figure>
           <figure className="infographic">
             <img
-              src="/aaldef/trump-to-mamdani.jpg"
+              src={`${import.meta.env.BASE_URL}aaldef/trump-to-mamdani.jpg`}
               alt="AALDEF/AAF chart: 20% of 2024 Trump voters in the Asian exit poll backed Mamdani for mayor"
               loading="eager"
               decoding="async"
@@ -986,7 +986,7 @@ function App() {
           </figure>
           <figure className="infographic">
             <img
-              src="/aaldef/top-issues.jpg"
+              src={`${import.meta.env.BASE_URL}aaldef/top-issues.jpg`}
               alt="AALDEF/AAF chart: top issues for Asian American voters — economy/jobs 50.2%, public safety 31.9%"
               loading="eager"
               decoding="async"

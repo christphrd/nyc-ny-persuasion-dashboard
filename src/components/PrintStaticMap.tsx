@@ -90,7 +90,7 @@ export function PrintStaticMap({ width = 680, height = 420 }: Props) {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/ad_non_mamdani.geojson')
+    fetch(`${import.meta.env.BASE_URL}ad_non_mamdani.geojson`)
       .then((r) => r.json())
       .then((geo: { features: Feature[] }) => {
         if (!cancelled) setFeatures(geo.features)
