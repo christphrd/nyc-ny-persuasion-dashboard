@@ -258,6 +258,72 @@ button.sort-th.active {
   color: var(--ink);
 }
 
+.crosstab-scroll {
+  overflow-x: auto;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-elev);
+}
+
+table.crosstab {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  font-size: 12px;
+}
+
+table.crosstab th,
+table.crosstab td {
+  text-align: center;
+  padding: 6px 8px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid #ece7dc;
+}
+
+table.crosstab .crosstab-stub {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--bg-elev);
+  min-width: 7.5rem;
+  font-weight: 600;
+  border-right: 1px solid var(--line);
+}
+
+table.crosstab thead .crosstab-stub {
+  z-index: 3;
+}
+
+table.crosstab .crosstab-family th {
+  background: #eef2f0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+table.crosstab .crosstab-banner th {
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 5.5rem;
+  white-space: normal;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+
+table.crosstab .crosstab-net th,
+table.crosstab .crosstab-net td {
+  background: #f7f4ec;
+  font-weight: 600;
+}
+
 .mono {
   font-family: var(--mono);
   font-size: 12px;
@@ -379,6 +445,14 @@ button.sort-th.active {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.4;
+}
+
+.infographic figcaption .caption-callout {
+  display: inline;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
 }
 
 .flip-stats {
@@ -681,6 +755,29 @@ button.sort-th.active {
 
   button.sort-th {
     color: #111 !important;
+  }
+
+  .crosstab-scroll {
+    border: none;
+    overflow: visible;
+  }
+
+  table.crosstab {
+    font-size: 7.5pt;
+  }
+
+  table.crosstab .crosstab-stub {
+    background: #fff !important;
+    position: static;
+  }
+
+  table.crosstab .crosstab-family th {
+    background: #eee !important;
+  }
+
+  table.crosstab .crosstab-net th,
+  table.crosstab .crosstab-net td {
+    background: #f5f5f5 !important;
   }
 
   .vendor {

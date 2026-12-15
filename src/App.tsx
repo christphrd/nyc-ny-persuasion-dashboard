@@ -34,50 +34,33 @@ function App() {
     'Income',
   ]
   const [aocFamily, setAocFamily] = useState<string>('All')
-  type AocSortKey = 'fav' | 'unfav' | 'dk' | 'net'
-  const [aocSort, setAocSort] = useState<{ key: AocSortKey; dir: 'asc' | 'desc' } | null>(
-    null,
-  )
 
   const aocCuts = useMemo(() => {
     if (aocFamily === 'All') return siena.aoc.cuts
     return siena.aoc.cuts.filter((c) => c.family === aocFamily)
   }, [aocFamily])
 
-  const aocSortedCuts = useMemo(() => {
-    if (!aocSort) return aocCuts
-    const rows = [...aocCuts]
-    rows.sort((a, b) => {
-      const av = a[aocSort.key]
-      const bv = b[aocSort.key]
-      return aocSort.dir === 'asc' ? av - bv : bv - av
-    })
-    return rows
-  }, [aocCuts, aocSort])
-
   const aocChart = useMemo(
     () =>
-      aocSortedCuts.map((c) => ({
+      aocCuts.map((c) => ({
         name: c.label,
         Favorable: c.fav,
         Unfavorable: c.unfav,
         DK: c.dk,
       })),
-    [aocSortedCuts],
+    [aocCuts],
   )
 
-  function toggleAocSort(key: AocSortKey) {
-    setAocSort((prev) => {
-      if (!prev || prev.key !== key) return { key, dir: 'desc' }
-      if (prev.dir === 'desc') return { key, dir: 'asc' }
-      return null
-    })
-  }
-
-  function sortMark(key: AocSortKey) {
-    if (!aocSort || aocSort.key !== key) return ' ↕'
-    return aocSort.dir === 'asc' ? ' ↑' : ' ↓'
-  }
+  /** Family spans for Siena-style banner header row. */
+  const aocBannerFamilies = useMemo(() => {
+    const spans: { family: string; count: number }[] = []
+    for (const c of aocCuts) {
+      const last = spans[spans.length - 1]
+      if (last && last.family === c.family) last.count += 1
+      else spans.push({ family: c.family, count: 1 })
+    }
+    return spans
+  }, [aocCuts])
 
   type MapSortKey =
     | 'persuasion_rank'
@@ -127,7 +110,6 @@ function App() {
 
   function handlePrint() {
     setAocFamily('All')
-    setAocSort(null)
     setMapSort(null)
     document.body.classList.add('is-printing')
     if (printIncludeVisuals) {
@@ -267,7 +249,13 @@ function App() {
             <ChartPatterns />
             <CartesianGrid strokeDasharray="3 3" stroke="#c9c3b5" />
             <XAxis type="number" unit="%" tick={{ fontSize: 9 }} domain={[0, 100]} />
-            <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 8 }} />
+            <YAxis
+              type="category"
+              dataKey="name"
+              width={120}
+              tick={{ fontSize: 8 }}
+              interval={0}
+            />
             <Legend wrapperStyle={{ fontSize: 9 }} />
             <Bar
               dataKey="Favorable"
@@ -295,7 +283,12 @@ function App() {
         <div className="no-print">
           <div
             className="chart-wrap"
-            style={{ height: aocFamily === 'All' ? 520 : 320 }}
+            style={{
+              height:
+                aocFamily === 'All'
+                  ? Math.max(560, aocChart.length * 22 + 72)
+                  : Math.max(280, aocChart.length * 36 + 72),
+            }}
           >
             <ResponsiveContainer>
               <BarChart
@@ -311,6 +304,7 @@ function App() {
                   dataKey="name"
                   width={aocFamily === 'All' ? 130 : 150}
                   tick={{ fontSize: 11 }}
+                  interval={0}
                 />
                 <Tooltip />
                 <Legend />
@@ -336,66 +330,83 @@ function App() {
             </ResponsiveContainer>
           </div>
         </div>
-        <div style={{ overflowX: 'auto', marginTop: 12 }}>
-          <table className="data">
+        <p className="caption" style={{ marginTop: 10 }}>
+          Layout mirrors Siena crosstab banners: response rows × demographic columns (scroll
+          horizontally on small screens).
+        </p>
+        <div className="crosstab-scroll">
+          <table className="data crosstab">
             <thead>
-              <tr>
-                <th>Family</th>
-                <th>Group</th>
-                <th>
-                  <button
-                    type="button"
-                    className={`sort-th${aocSort?.key === 'fav' ? ' active' : ''}`}
-                    onClick={() => toggleAocSort('fav')}
-                  >
-                    Favorable{sortMark('fav')}
-                  </button>
+              <tr className="crosstab-family">
+                <th scope="col" className="crosstab-stub">
+                  Q11 AOC
                 </th>
-                <th>
-                  <button
-                    type="button"
-                    className={`sort-th${aocSort?.key === 'unfav' ? ' active' : ''}`}
-                    onClick={() => toggleAocSort('unfav')}
-                  >
-                    Unfavorable{sortMark('unfav')}
-                  </button>
+                {aocBannerFamilies.map((f) => (
+                  <th key={f.family} colSpan={f.count} scope="colgroup">
+                    {f.family}
+                  </th>
+                ))}
+              </tr>
+              <tr className="crosstab-banner">
+                <th scope="col" className="crosstab-stub">
+                  %
                 </th>
-                <th>
-                  <button
-                    type="button"
-                    className={`sort-th${aocSort?.key === 'dk' ? ' active' : ''}`}
-                    onClick={() => toggleAocSort('dk')}
-                  >
-                    DK / no opinion{sortMark('dk')}
-                  </button>
-                </th>
-                <th>
-                  <button
-                    type="button"
-                    className={`sort-th${aocSort?.key === 'net' ? ' active' : ''}`}
-                    onClick={() => toggleAocSort('net')}
-                  >
-                    Net{sortMark('net')}
-                  </button>
-                </th>
+                {aocCuts.map((c) => (
+                  <th key={c.id} scope="col">
+                    {c.label}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              {aocSortedCuts.map((c) => (
-                <tr key={c.id}>
-                  <td>{c.family}</td>
-                  <td>{c.label}</td>
-                  <td>{c.fav}%</td>
-                  <td>{c.unfav}%</td>
-                  <td>{c.dk}%</td>
-                  <td className="mono">
+              <tr>
+                <th scope="row" className="crosstab-stub">
+                  Favorable
+                </th>
+                {aocCuts.map((c) => (
+                  <td key={`${c.id}-fav`}>{c.fav}</td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row" className="crosstab-stub">
+                  Unfavorable
+                </th>
+                {aocCuts.map((c) => (
+                  <td key={`${c.id}-unfav`}>{c.unfav}</td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row" className="crosstab-stub">
+                  DK / no opinion
+                </th>
+                {aocCuts.map((c) => (
+                  <td key={`${c.id}-dk`}>{c.dk}</td>
+                ))}
+              </tr>
+              <tr className="crosstab-net">
+                <th scope="row" className="crosstab-stub">
+                  Net
+                </th>
+                {aocCuts.map((c) => (
+                  <td key={`${c.id}-net`} className="mono">
                     {c.net > 0 ? '+' : ''}
                     {c.net}
                   </td>
-                </tr>
-              ))}
+                ))}
+              </tr>
             </tbody>
           </table>
+        </div>
+        <div className="implication" style={{ marginTop: 12 }}>
+          <h3>Gap in this crosstab: no Asian column</h3>
+          <p>
+            Siena’s Ethnicity banner here is only <strong>White</strong>,{' '}
+            <strong>Black / Afr Amer</strong>, and <strong>Latino</strong>. There is{' '}
+            <strong>no Asian</strong> (or Chinese / Korean / Filipino / South Asian) cut for
+            AOC fav / unfav / DK. That is a published gap in this poll—not an omission on
+            this page. For Asian NYC mayor patterns, use AALDEF/AAF exit toplines below;
+            AOC-by-Asian-ethnicity still requires commissioned viability polling.
+          </p>
         </div>
         <p className="caption" style={{ marginTop: 14 }}>
           Notes on selected one-way cuts (fav / unfav / DK)—not campaign targeting claims:
@@ -423,8 +434,8 @@ function App() {
         <h2>Map: 2025 NYC mayor results by Assembly District</h2>
         <p className="caption">
           Source: NYC BOE ED-level mayor results rolled to AD. Choropleth = non-Mamdani vote
-          share (Cuomo + Sliwa + others). Green outlines mark curated Chinese-population
-          geographies for reference only—not measured Asian vote in that AD. Do not read
+          share (Cuomo + Sliwa + others). Dashed outlines mark curated Chinese-dense ADs
+          (method below)—not measured Asian or Chinese vote in that district. Do not read
           this map as AOC favorability or Republican Senate support.
         </p>
         <p className="caption print-only print-tables-only">
@@ -525,6 +536,58 @@ function App() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="implication" style={{ marginTop: 12 }}>
+          <h3>How “Chinese-dense” ADs are identified</h3>
+          <p>
+            <strong>Step 1 — published neighborhood concentrations (not ADs):</strong> NYC
+            Department of City Planning’s{' '}
+            <em>Newest New Yorkers 2026</em> (ACS 2019–2023) ranks top NTAs for the
+            China-born population—led by Flushing–Murray Hill, Sunset Park, Bensonhurst, and
+            Chinatown–Two Bridges, with a southern Brooklyn corridor (Sunset Park → Dyker
+            Heights / Bensonhurst / Gravesend). The Asian American Federation’s Chinese
+            profile likewise names Chinatown, Flushing / Bayside / Elmhurst, and Bensonhurst /
+            Sheepshead Bay / Sunset Park as large Chinese neighborhoods.
+          </p>
+          <p style={{ marginTop: 8 }}>
+            <strong>Step 2 — hand map those places onto Assembly Districts:</strong> This
+            brief flags 10 ADs that overlap those neighborhoods (e.g. Queens 25/26/40
+            Flushing area; Kings 51 Sunset Park; New York 65 Chinatown/LES; Kings 47
+            Bensonhurst). That crosswalk is a judgment call—NTA ≠ AD, and we did{' '}
+            <em>not</em> apply a Census Chinese-% threshold by AD or use voter-file ethnicity.
+          </p>
+          <p style={{ marginTop: 8 }}>
+            <strong>Step 3 — join BOE mayor tallies:</strong> Table rank is by 2025
+            non-Mamdani share among those flagged ADs only—not by Chinese population size.
+            Dashed outlines = discussion geography, not “Asian ballots in that AD.”
+          </p>
+          <p className="caption" style={{ marginTop: 8 }}>
+            Sources:{' '}
+            <a
+              href="https://www.nyc.gov/assets/planning/newest-new-yorkers-2026/Ch3.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              NYC DCP — Newest New Yorkers 2026, Ch. 3 (China-born NTA table / maps)
+            </a>
+            ;{' '}
+            <a
+              href="https://www.aafederation.org/wp-content/uploads/2020/12/2019ch.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              AAF — Profile of NYC’s Chinese Americans (neighborhood list)
+            </a>
+            ;{' '}
+            <a
+              href="https://www.aafederation.org/wp-content/uploads/2025/05/2025CityCouncilBrief.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              AAF — Asian communities in NYC Council districts (2025)
+            </a>
+            .
+          </p>
         </div>
 
         <div className="flip-block">
@@ -666,6 +729,123 @@ function App() {
               .
             </p>
           </div>
+          <div className="implication" style={{ marginTop: 14 }}>
+            <h3>Discussion: Bensonhurst homeless shelter (Kings 47)</h3>
+            <p>
+              Southern Brooklyn’s Chinese community has organized long-running opposition to
+              a proposed <strong>150-bed men’s homeless shelter</strong> at{' '}
+              <strong>86th Street &amp; 25th Avenue</strong> in Bensonhurst—citing proximity
+              to schools, a senior center, and the subway, plus public-safety / quality-of-life
+              concerns. Documented reported a sustained protest encampment and described the
+              fight as a defining civic-engagement issue for the area; 2026 coverage notes
+              stop-work / asbestos and permitting disputes while opposition continues. Maps to
+              Chinese-dense <strong>AD 47</strong> (and nearby south Brooklyn corridor). Local
+              salience for safety messaging—not a Senate ballot finding.
+            </p>
+            <p className="caption" style={{ marginTop: 8 }}>
+              Sources:{' '}
+              <a
+                href="https://documentedny.com/2025/08/01/mamdani-won-big-with-chinese-communities-in-south-brooklyn-but-faces-a-tough-road-ahead/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Documented (Bensonhurst shelter protests)
+              </a>
+              ;{' '}
+              <a
+                href="https://www.bkreader.com/policy-government/proposed-bensonhurst-shelter-faces-renewed-opposition-over-safety-concerns-13115178"
+                target="_blank"
+                rel="noreferrer"
+              >
+                BK Reader (Dec 2026 renewal / stop-work)
+              </a>
+              .
+            </p>
+          </div>
+          <div className="implication" style={{ marginTop: 14 }}>
+            <h3>Discussion: Flushing / Willets Point casino (Queens 25–26)</h3>
+            <p>
+              Asian Flushing residents and groups have opposed the proposed{' '}
+              <strong>Metropolitan Park</strong> casino near Citi Field / Willets Point—citing
+              congestion, public safety, gambling addiction, displacement, and weak community
+              input. A MinKwon/AALDEF-linked Flushing survey reported most local Asian
+              respondents opposed or were shut out of the Community Advisory Committee process.
+              Geography ties to Chinese-dense Flushing ADs (<strong>25 / 26 / 40</strong>).
+              Salience hypothesis for exploratory work—not measured Senate preference.
+            </p>
+            <p className="caption" style={{ marginTop: 8 }}>
+              Sources:{' '}
+              <a
+                href="https://documentedny.com/2025/11/20/asian-community-opposes-nyc-casinos/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Documented (Asian Flushing casino opposition)
+              </a>
+              ;{' '}
+              <a
+                href="https://www.theguardian.com/us-news/2026/jul/24/new-yorks-chinatown-casino-fears"
+                target="_blank"
+                rel="noreferrer"
+              >
+                The Guardian (Flushing casino / displacement fears)
+              </a>
+              .
+            </p>
+          </div>
+          <div className="implication" style={{ marginTop: 14 }}>
+            <h3>Discussion: Congestion pricing &amp; Chinatown small business (AD 65)</h3>
+            <p>
+              Since the Manhattan congestion toll zone took effect (at/below 60th Street),
+              Chinatown merchants have told reporters that drive-in customers and foot traffic
+              fell and that some diners shifted to Brooklyn or Flushing to avoid the charge.
+              Distinct from the jail fight, but same Lower Manhattan /{' '}
+              <strong>AD 65</strong> geography: costs of doing business + City/state policy
+              trust. Hypothesis for message tests among Chinese small-business owners—not a
+              published AOC crosstab.
+            </p>
+            <p className="caption" style={{ marginTop: 8 }}>
+              Source:{' '}
+              <a
+                href="https://documentedny.com/2025/09/02/mamdani-small-business-chinatown-trump/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Documented (Chinatown merchants on congestion pricing)
+              </a>
+              .
+            </p>
+          </div>
+          <div className="implication" style={{ marginTop: 14 }}>
+            <h3>Discussion: Commercial rent &amp; displacement (Flushing + Chinatown)</h3>
+            <p>
+              Flushing food-court / mall vendors have reported steep rent hikes and additional
+              “tea money” fees that threaten closures; Chinatown reporting similarly stresses
+              thin restaurant margins and scarce affordable commercial space. Ties
+              affordability / jobs messaging to Chinese-dense commercial corridors (Flushing
+              ADs; AD 65)—parallel to Siena/AALDEF economy-first issue rankings, but still a
+              local hypothesis until surveyed against a named ballot.
+            </p>
+            <p className="caption" style={{ marginTop: 8 }}>
+              Sources:{' '}
+              <a
+                href="https://documentedny.com/2026/12/02/flushing-new-world-mall-food-court-rent-tea-money/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Documented (Flushing New World Mall rents)
+              </a>
+              ;{' '}
+              <a
+                href="https://documentedny.com/2025/09/02/mamdani-small-business-chinatown-trump/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Documented (Chinatown small-business costs)
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </section>
 
@@ -673,9 +853,10 @@ function App() {
         <h2>Issue priorities in the source polls</h2>
         <p className="caption">
           Chart: Siena “top priority for 2027” among moderates, women, and NYC (statewide
-          registered voters). Separately, AALDEF’s Asian exit toplines listed economy/jobs
-          first and public safety second; Cuomo voters were more likely to cite safety
-          (directional in the press release—not a full issue×ethnicity matrix).
+          registered voters). Separately, AALDEF’s Asian exit poll: economy/jobs led overall;
+          Cuomo voters skewed toward public safety, Mamdani voters toward democracy and
+          housing (directional only—no published % by candidate, no Sliwa issue cut, no
+          ethnicity×issue matrix).
         </p>
         <div className="implication" style={{ marginBottom: 12 }}>
           <h3>AALDEF / AAF 2025 Asian American Exit Poll — languages</h3>
@@ -710,9 +891,13 @@ function App() {
               loading="lazy"
             />
             <figcaption>
-              Asian American mayor vote share (exit poll topline). South Asian breakout
-              published separately (87.2% Mamdani); Chinese/Korean/Filipino % not in the
-              public release.
+              Exit-poll topline (~49% Mamdani) masks a large subgroup gap:{' '}
+              <span className="caption-callout">
+                South Asians broke 87.2% for Mamdani
+              </span>{' '}
+              in a separate published cut. Chinese / Korean / Filipino shares were not
+              released publicly—so the even topline should not be read as uniform across
+              Asian ethnicities.
             </figcaption>
           </figure>
           <figure className="infographic">
@@ -733,9 +918,13 @@ function App() {
               loading="lazy"
             />
             <figcaption>
-              Top issues (multiple allowed): economy/jobs 50.2%, public safety 31.9%,
-              democracy 28%, housing 25.2%, healthcare 25.2%. Cuomo voters more likely to cite
-              safety (directional).
+              Overall (multiple allowed): economy/jobs 50.2%, public safety 31.9%, democracy
+              28%, housing 25.2%, healthcare 25.2%. Economy and healthcare mattered across
+              vote choice.{' '}
+              <span className="caption-callout">
+                Cuomo voters → public safety; Mamdani voters → democracy &amp; housing
+              </span>{' '}
+              (press direction only—exact % not published; Sliwa not broken out).
             </figcaption>
           </figure>
         </div>
@@ -842,8 +1031,9 @@ function App() {
           </li>
           <li>
             <strong>Asian ethnicity (NYC):</strong> Chinese, Korean, Filipino, South Asian,
-            other—AOC fav/unfav/DK and ballot. AALDEF did not release Chinese/Korean/Filipino
-            mayor % publicly.
+            other—AOC fav/unfav/DK and Senate ballot. AALDEF published South Asian mayor
+            share (87.2% Mamdani) but not Chinese/Korean/Filipino mayor %; nothing on AOC
+            by Asian ethnicity.
           </li>
           <li>
             <strong>Chinese × age</strong> on AOC and ballot—to check whether youth patterns
@@ -854,8 +1044,11 @@ function App() {
             non-Mamdani geography correlates with Senate preference (unknown today).
           </li>
           <li>
-            <strong>Message tests:</strong> better jobs / higher wages and safety vs
-            alternative frames—among whatever soft groups the sample can support.
+            <strong>Message tests:</strong> mirror AALDEF’s directional mayor split—jobs /
+            wages and public safety vs democracy / housing frames—among soft groups the
+            sample can support. Optional local salience probes in Chinese-dense ADs:
+            Chinatown jail, Bensonhurst shelter, Flushing casino, congestion pricing,
+            commercial rent (hypotheses only until tested).
           </li>
           <li>
             <strong>Sample notes for the RFP:</strong> statewide with NYC oversample; optional

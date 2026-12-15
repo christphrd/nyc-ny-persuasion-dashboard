@@ -68,6 +68,24 @@
       "used_for": "Secondary report of AALDEF/AAF; hosts published exit-poll infographics (vote share, Trump→mayor, top issues); young Chinese voter interviews (affordability)"
     },
     {
+      "id": "dcp-nny-2026-ch3",
+      "title": "NYC Department of City Planning — Newest New Yorkers 2026, Chapter 3",
+      "url": "https://www.nyc.gov/assets/planning/newest-new-yorkers-2026/Ch3.html",
+      "used_for": "China-born population by NTA (ACS 2019–2023): Flushing–Murray Hill, Sunset Park, Bensonhurst, Chinatown–Two Bridges; basis for Chinese-dense AD geography proxy"
+    },
+    {
+      "id": "aaf-chinese-profile",
+      "title": "Asian American Federation — Profile of New York City’s Chinese Americans",
+      "url": "https://www.aafederation.org/wp-content/uploads/2020/12/2019ch.pdf",
+      "used_for": "Named Chinese neighborhoods (Chinatown; Flushing/Bayside/Elmhurst; Bensonhurst/Sheepshead Bay/Sunset Park) used when hand-mapping to ADs"
+    },
+    {
+      "id": "aaf-council-2025",
+      "title": "Asian American Federation — Expanding Communities, Expanding Needs (City Council districts, 2025)",
+      "url": "https://www.aafederation.org/wp-content/uploads/2025/05/2025CityCouncilBrief.pdf",
+      "used_for": "Chinese concentration by council district (e.g. Queens 19/20, Brooklyn 38/43, Manhattan 1) as corroborating geography"
+    },
+    {
       "id": "close-rikers-manhattan",
       "title": "NYC Close Rikers — Borough-based jails (Manhattan / Chinatown facility)",
       "url": "https://closerikers.nyc.gov/nyc-borough-based-jails/",
@@ -126,6 +144,42 @@
       "title": "Gothamist — Thousands of Asian New Yorkers attend Jacky Liang rallies and vigils",
       "url": "https://gothamist.com/news/thousands-of-asian-new-yorkers-attend-rallies-and-vigils-for-slain-chef-jie-cai-liang",
       "used_for": "Dec. 12, 2026 vigil/rally attendance described as thousands (no official headcount)"
+    },
+    {
+      "id": "documented-bensonhurst-shelter",
+      "title": "Documented — Mamdani wins Chinese south Brooklyn districts; shelter remains a flashpoint",
+      "url": "https://documentedny.com/2025/08/01/mamdani-won-big-with-chinese-communities-in-south-brooklyn-but-faces-a-tough-road-ahead/",
+      "used_for": "Bensonhurst 86th St / 25th Ave shelter opposition as Chinese-community civic issue (AD 47 geography)"
+    },
+    {
+      "id": "bkreader-bensonhurst-shelter",
+      "title": "BK Reader — Proposed Bensonhurst shelter faces renewed opposition",
+      "url": "https://www.bkreader.com/policy-government/proposed-bensonhurst-shelter-faces-renewed-opposition-over-safety-concerns-13115178",
+      "used_for": "2026 update: stop-work / asbestos / permitting disputes; continued neighborhood opposition"
+    },
+    {
+      "id": "documented-flushing-casino",
+      "title": "Documented — In Queens, Asian residents oppose proposed casinos",
+      "url": "https://documentedny.com/2025/11/20/asian-community-opposes-nyc-casinos/",
+      "used_for": "Flushing / Metropolitan Park casino opposition; MinKwon/AALDEF local survey notes (AD 25–26 corridor)"
+    },
+    {
+      "id": "guardian-flushing-casino",
+      "title": "The Guardian — New York Chinatown/Flushing fears casino development",
+      "url": "https://www.theguardian.com/us-news/2026/jul/24/new-yorks-chinatown-casino-fears",
+      "used_for": "Flushing casino displacement / predatory-siting framing"
+    },
+    {
+      "id": "documented-chinatown-congestion",
+      "title": "Documented — Chinatown small businesses on congestion pricing and costs",
+      "url": "https://documentedny.com/2025/09/02/mamdani-small-business-chinatown-trump/",
+      "used_for": "Congestion pricing impact on Chinatown merchants (AD 65); commercial cost pressures"
+    },
+    {
+      "id": "documented-flushing-rent",
+      "title": "Documented — Flushing New World Mall vendors face rent hikes / ‘tea money’",
+      "url": "https://documentedny.com/2026/12/02/flushing-new-world-mall-food-court-rent-tea-money/",
+      "used_for": "Commercial rent / displacement pressure in Flushing Chinese business corridor"
     }
   ]
 }
