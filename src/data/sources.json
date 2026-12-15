@@ -65,7 +65,25 @@
       "id": "documented",
       "title": "Documented — Exit poll: 49% of NYC Asian American voters backed Mamdani",
       "url": "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/",
-      "used_for": "Secondary report of AALDEF/AAF; young Chinese voter interviews (affordability)"
+      "used_for": "Secondary report of AALDEF/AAF; hosts published exit-poll infographics (vote share, Trump→mayor, top issues); young Chinese voter interviews (affordability)"
+    },
+    {
+      "id": "close-rikers-manhattan",
+      "title": "NYC Close Rikers — Borough-based jails (Manhattan / Chinatown facility)",
+      "url": "https://closerikers.nyc.gov/nyc-borough-based-jails/",
+      "used_for": "Official site/schedule note for Manhattan Detention Center at 124–125 White Street (Chinatown); targeted ~2032 opening"
+    },
+    {
+      "id": "citystate-bbj",
+      "title": "City & State — Where does each borough-based jail project stand?",
+      "url": "https://www.cityandstateny.com/policy/2026/03/where-does-each-borough-based-jail-project-stand/412468/",
+      "used_for": "Manhattan Chinatown jail status, ~$3.8B cost, 2032 completion (discussion salience)"
+    },
+    {
+      "id": "yimby-chinatown-jail",
+      "title": "New York YIMBY — Earthwork underway for Manhattan Detention Center in Chinatown",
+      "url": "https://newyorkyimby.com/2026/07/earthwork-underway-for-manhattan-detention-center-in-chinatown-manhattan.html",
+      "used_for": "Construction progress / site description for Chinatown jail rebuild"
     },
     {
       "id": "nextshark",

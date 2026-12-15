@@ -171,7 +171,7 @@ function App() {
     <div className="app-shell">
       <header className="hero">
         <div className="hero-top">
-          <p className="eyebrow">2028 NY Senate · Open-source briefing</p>
+          <p className="eyebrow">2028 NY Senate · Exploratory path briefing</p>
           <div className="print-controls no-print">
             <label className="print-toggle">
               <input
@@ -188,7 +188,8 @@ function App() {
         </div>
         <h1>What public data show—and what they don’t—about AOC</h1>
         <p className="lede">
-          For a possible Republican candidate weighing whether to commission{' '}
+          For a possible Republican candidate weighing whether to form an{' '}
+          <strong>exploratory committee</strong> and then commission{' '}
           <strong>viability polling</strong>. Below: published Siena fav/unfav/DK cuts, 2025
           NYC mayor results by Assembly District, and Asian exit-poll toplines. Hypotheses
           and poll asks are labeled separately from the numbers.
@@ -217,9 +218,11 @@ function App() {
             of who cast those ballots.
           </li>
           <li>
-            <strong>Why talk to a vendor:</strong> Public sources leave the candidate’s live
-            questions unanswered (named ballot; soft subgroups; Asian ethnicity × AOC). A
-            commissioned survey can test those—open data alone cannot.
+            <strong>Suggested path:</strong> Open sources here can support a decision to
+            form an exploratory committee (test waters, raise limited funds, hire a
+            pollster). The committee’s first research product should be viability polling.
+            Public data leave named ballot, soft subgroups, and Asian ethnicity × AOC
+            unanswered—only a designed survey can close those gaps.
           </li>
         </ol>
       </section>
@@ -620,6 +623,49 @@ function App() {
               .
             </p>
           </div>
+          <div className="implication" style={{ marginTop: 14 }}>
+            <h3>Discussion: Chinatown borough-based jail (Manhattan Detention Center)</h3>
+            <p>
+              NYC is rebuilding a large jail on the former Tombs / Manhattan Detention
+              Complex site at <strong>124–125 White Street in Chinatown</strong>—part of the
+              borough-based jails plan to replace Rikers. City materials schedule the
+              Manhattan facility for roughly <strong>2032</strong> completion; reporting puts
+              cost near <strong>~$3.8–3.9B</strong>, with earthwork/excavation underway after
+              demolition. Local opposition has long framed it as a “jailscraper” in a dense
+              immigrant neighborhood (construction impacts, land use, trust in City Hall)—a
+              live civic grievance that can intersect with safety and quality-of-life
+              messaging in Lower Manhattan / AD 65, distinct from subway-attack protests.
+              Not a Senate ballot finding; useful as a local salience hypothesis to test in
+              exploratory / viability work.
+            </p>
+            <p className="caption" style={{ marginTop: 8 }}>
+              Sources:{' '}
+              <a
+                href="https://closerikers.nyc.gov/nyc-borough-based-jails/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                NYC Close Rikers — Manhattan facility
+              </a>
+              ;{' '}
+              <a
+                href="https://www.cityandstateny.com/policy/2026/03/where-does-each-borough-based-jail-project-stand/412468/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                City &amp; State (status / cost / 2032)
+              </a>
+              ;{' '}
+              <a
+                href="https://newyorkyimby.com/2026/07/earthwork-underway-for-manhattan-detention-center-in-chinatown-manhattan.html"
+                target="_blank"
+                rel="noreferrer"
+              >
+                NY YIMBY (earthwork underway)
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </section>
 
@@ -645,8 +691,53 @@ function App() {
             >
               AALDEF release
             </a>
-            ).
+            ). Graphics below are the published exit-poll charts as carried by{' '}
+            <a
+              href="https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Documented
+            </a>
+            ; credit AALDEF/AAF.
           </p>
+        </div>
+        <div className="infographic-grid">
+          <figure className="infographic">
+            <img
+              src="/aaldef/asian-vote-share.jpg"
+              alt="AALDEF/AAF chart: Asian American mayoral vote share — Mamdani 49.1%, Cuomo 33.8%"
+              loading="lazy"
+            />
+            <figcaption>
+              Asian American mayor vote share (exit poll topline). South Asian breakout
+              published separately (87.2% Mamdani); Chinese/Korean/Filipino % not in the
+              public release.
+            </figcaption>
+          </figure>
+          <figure className="infographic">
+            <img
+              src="/aaldef/trump-to-mamdani.jpg"
+              alt="AALDEF/AAF chart: 20% of 2024 Trump voters in the Asian exit poll backed Mamdani for mayor"
+              loading="lazy"
+            />
+            <figcaption>
+              2024 presidential recall → 2025 mayor: 20% of Trump voters in this Asian sample
+              backed Mamdani; 65% backed Cuomo (press topline).
+            </figcaption>
+          </figure>
+          <figure className="infographic">
+            <img
+              src="/aaldef/top-issues.jpg"
+              alt="AALDEF/AAF chart: top issues for Asian American voters — economy/jobs 50.2%, public safety 31.9%"
+              loading="lazy"
+            />
+            <figcaption>
+              Top issues (multiple allowed): economy/jobs 50.2%, public safety 31.9%,
+              democracy 28%, housing 25.2%, healthcare 25.2%. Cuomo voters more likely to cite
+              safety (directional).
+            </figcaption>
+          </figure>
         </div>
         <p className="caption print-only print-tables-only">
           Issue chart omitted in PDF. Siena top-priority shares (moderates / women / NYC):
@@ -726,17 +817,19 @@ function App() {
             and AALDEF lists economy/jobs and safety as top Asian issues—but no open source
             tests those messages against AOC or a Republican. Documented interviews suggest
             some young Chinese voters responded to affordability/optimism for Mamdani; that
-            is qualitative, not a crosstab. A vendor should message-test rather than assume.
+            is qualitative, not a crosstab. Message-test under exploratory / viability work
+            rather than assume.
           </p>
         </div>
       </section>
 
       <section className="panel vendor">
-        <h2>Questions a vendor poll would need to answer</h2>
+        <h2>After exploratory: questions viability polling must answer</h2>
         <p className="caption">
-          These are gaps in public data—not findings. Primary decision for the candidate:{' '}
-          <em>Do the measured soft groups and a named ballot justify further investment?</em>{' '}
-          Agree go / no-go thresholds with the pollster before fielding.
+          These are gaps in public data—not findings. Sequence for the candidate:{' '}
+          <em>form exploratory committee → field viability poll → go / no-go on a full
+          campaign.</em>{' '}
+          Agree thresholds with the pollster before fielding.
         </p>
         <ol className="vendor-list">
           <li>
@@ -773,8 +866,10 @@ function App() {
         <div className="implication" style={{ marginTop: 14 }}>
           <h3>Practical next step</h3>
           <p>
-            Share this brief with 2–3 pollsters and ask for a scoped viability memo and cost.
-            Use their design—not this page—as the research plan.
+            If open sources justify exploring: form an exploratory committee, then share
+            this brief with 2–3 pollsters for a scoped viability memo and cost. Use their
+            design—not this page—as the research plan. Treat the poll as the committee’s
+            go / no-go gate before a full campaign committee.
           </p>
         </div>
         <p className="caption" style={{ marginTop: 12 }}>
@@ -786,7 +881,7 @@ function App() {
         <h2>Sources</h2>
         <p className="caption">
           Every open source used in this brief. Click through to verify figures before
-          sharing with a candidate or vendor.
+          sharing with counsel, an exploratory committee, or a pollster.
         </p>
         <ul className="sources-list">
           {sources.sources.map((s) => (
@@ -808,10 +903,11 @@ function App() {
       </section>
 
       <p className="footer-note">
-        Compilation of open sources to support a decision about <strong>whether to
-        commission research</strong>. Not a prediction, path-to-victory model, or substitute
-        for a designed poll. Chinese-dense AD labels are curated geography notes, not voter
-        ethnicity.
+        Compilation of open sources to support a decision about{' '}
+        <strong>whether to form an exploratory committee and commission viability
+        polling</strong>. Not a prediction, path-to-victory model, legal advice, or
+        substitute for a designed poll. Chinese-dense AD labels are curated geography notes,
+        not voter ethnicity.
       </p>
     </div>
   )
