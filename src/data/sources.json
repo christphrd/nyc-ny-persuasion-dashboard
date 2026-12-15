@@ -1,0 +1,113 @@
+{
+  "sources": [
+    {
+      "id": "siena-crosstabs",
+      "title": "Siena Research Institute — December 2026 Crosstabs (PDF)",
+      "url": "https://sri.siena.edu/wp-content/uploads/2026/12/Siena-New-York-Poll-December-2026-Crosstabs.pdf",
+      "used_for": "AOC fav / unfav / DK by party, gender, ideology, region, age; issue priorities"
+    },
+    {
+      "id": "siena-press",
+      "title": "Siena Research Institute — December 2026 Press Release (PDF)",
+      "url": "https://sri.siena.edu/wp-content/uploads/2026/12/Siena-New-York-Poll-December-2026-Press-Release.pdf",
+      "used_for": "Toplines, methodology summary, Mamdani statewide fav context"
+    },
+    {
+      "id": "siena-questionnaire",
+      "title": "Siena Research Institute — December 2026 Questionnaire (PDF)",
+      "url": "https://sri.siena.edu/wp-content/uploads/2026/12/Siena-New-York-Poll-December-2026-Questionnaire.pdf",
+      "used_for": "Question wording for favorability and demographics"
+    },
+    {
+      "id": "siena-home",
+      "title": "Siena Research Institute — 2026 poll releases",
+      "url": "https://sri.siena.edu/2026/",
+      "used_for": "Publisher index for Siena New York poll materials (crosstabs also at Siena.edu/SRI/SNY per press release)"
+    },
+    {
+      "id": "boe-index",
+      "title": "NYC Board of Elections — 2025 Election Results Summary",
+      "url": "https://www.vote.nyc/page/election-results-summary-2025",
+      "used_for": "Official 2025 general election results index"
+    },
+    {
+      "id": "boe-mayor-ed",
+      "title": "NYC BOE — Citywide Mayor ED-level CSV (2025 General)",
+      "url": "https://vote.nyc/sites/default/files/pdf/election_results/2025/20251104General%20Election/00000100000Citywide%20Mayor%20Citywide%20EDLevel.csv",
+      "used_for": "Non-Mamdani / Cuomo / Sliwa shares rolled to Assembly District"
+    },
+    {
+      "id": "nyc-ad-geo",
+      "title": "NYC Open Data — State Assembly Districts (GeoJSON)",
+      "url": "https://data.cityofnewyork.us/City-Government/State-Assembly-Districts/5yfv-9hkp",
+      "used_for": "Map boundaries joined to mayor results"
+    },
+    {
+      "id": "aaldef",
+      "title": "AALDEF / AAF — 2025 NYC Asian American Exit Poll press release",
+      "url": "https://www.aaldef.org/press-release/2025-nyc-asian-american-exit-poll-asian-american-voters-favored-mamdani-cited-economy-as-most/",
+      "used_for": "Asian vote (49.1% Mamdani / 33.8% Cuomo); South Asian 87.2%; issues; Trump→Cuomo bridge. Nonpartisan multilingual exit poll (n=1,268).",
+      "languages": [
+        "English",
+        "Arabic",
+        "Bengali",
+        "Chinese",
+        "Gujarati",
+        "Hindi",
+        "Korean",
+        "Punjabi",
+        "Tagalog",
+        "Urdu",
+        "Vietnamese"
+      ]
+    },
+    {
+      "id": "documented",
+      "title": "Documented — Exit poll: 49% of NYC Asian American voters backed Mamdani",
+      "url": "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/",
+      "used_for": "Secondary report of AALDEF/AAF; young Chinese voter interviews (affordability)"
+    },
+    {
+      "id": "nextshark",
+      "title": "NextShark — Nearly half of NYC’s Asian American voters backed Mamdani",
+      "url": "https://nextshark.com/nyc-asian-american-voters-exit-poll-mamdani",
+      "used_for": "Chinese / Korean / Filipino described as more evenly divided (exact % not published)"
+    },
+    {
+      "id": "nbc-exit",
+      "title": "NBC News — 2025 NYC Mayor results & exit poll tables",
+      "url": "https://www.nbcnews.com/politics/2025-elections/new-york-city-mayor-results",
+      "used_for": "Citywide exit context (gender, ideology, Asian race table) supporting soft-target framing"
+    },
+    {
+      "id": "nypost-siena",
+      "title": "New York Post — Siena AOC favorability by party (Dec 2026)",
+      "url": "https://nypost.com/2026/12/08/us-news/aoc-still-wildly-popular-with-dems-in-ny-poll-shows-boosting-her-chances-at-replacing-schumer/",
+      "used_for": "Secondary reporting of Democrat / Republican / independent AOC cuts"
+    },
+    {
+      "id": "nymag-siena",
+      "title": "New York Magazine — AOC favorability by region (Siena)",
+      "url": "https://nymag.com/intelligencer/article/aocs-progressive-allies-expect-a-transformative-senator.html",
+      "used_for": "Secondary reporting of NYC / suburbs / upstate AOC favorable shares"
+    },
+    {
+      "id": "carto-osm",
+      "title": "OpenStreetMap / CARTO basemap tiles",
+      "url": "https://carto.com/basemaps/",
+      "used_for": "Map background tiles (© OpenStreetMap contributors, © CARTO)"
+    },
+    {
+      "id": "newsweek-jacky-march",
+      "title": "Newsweek — ‘Where’s Mamdani?’ chants at Jacky Liang subway-attack protests",
+      "url": "https://www.newsweek.com/wheres-mamdani-chants-at-ny-subway-attack-protests-asian-lives-matter-12798085",
+      "used_for": "NYPD ~10,000 crowd estimate for Dec. 5, 2026 Brooklyn Bridge memorial march (discussion scale vs flip math—not voter counts)"
+    },
+    {
+      "id": "gothamist-jacky-vigils",
+      "title": "Gothamist — Thousands of Asian New Yorkers attend Jacky Liang rallies and vigils",
+      "url": "https://gothamist.com/news/thousands-of-asian-new-yorkers-attend-rallies-and-vigils-for-slain-chef-jie-cai-liang",
+      "used_for": "Dec. 12, 2026 vigil/rally attendance described as thousands (no official headcount)"
+    }
+  ]
+}

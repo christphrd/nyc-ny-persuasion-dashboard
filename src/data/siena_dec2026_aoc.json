@@ -1,0 +1,365 @@
+{
+  "source": "Siena Research Institute \u2014 December 2026 Crosstabs",
+  "source_url": "https://sri.siena.edu/wp-content/uploads/2026/12/Siena-New-York-Poll-December-2026-Crosstabs.pdf",
+  "as_of": "2026-12-08",
+  "field": "2026-11-30 to 2026-12-04",
+  "universe": "NYS registered voters (n=877), MoE \u00b14.1",
+  "note": "Figures are Siena Q11 among NYS registered voters. Fav, unfav, and DK are shown as published. Single-dimension cuts are not multi-way crosstabs (e.g. no Women\u00d7Moderate\u00d7NYC).",
+  "aoc": {
+    "question": "Q11 Alexandria Ocasio-Cortez favorability",
+    "cuts": [
+      {
+        "id": "total",
+        "label": "Total",
+        "family": "Overall",
+        "fav": 41,
+        "unfav": 40,
+        "dk": 19,
+        "net": 1
+      },
+      {
+        "id": "dem",
+        "label": "Democrats",
+        "family": "Party",
+        "fav": 64,
+        "unfav": 21,
+        "dk": 15,
+        "net": 43
+      },
+      {
+        "id": "rep",
+        "label": "Republicans",
+        "family": "Party",
+        "fav": 10,
+        "unfav": 77,
+        "dk": 13,
+        "net": -67
+      },
+      {
+        "id": "ind",
+        "label": "Ind / Other",
+        "family": "Party",
+        "fav": 30,
+        "unfav": 39,
+        "dk": 31,
+        "net": -9
+      },
+      {
+        "id": "male",
+        "label": "Men",
+        "family": "Gender",
+        "fav": 43,
+        "unfav": 48,
+        "dk": 9,
+        "net": -5
+      },
+      {
+        "id": "female",
+        "label": "Women",
+        "family": "Gender",
+        "fav": 39,
+        "unfav": 33,
+        "dk": 28,
+        "net": 6
+      },
+      {
+        "id": "lib",
+        "label": "Liberal",
+        "family": "Ideology",
+        "fav": 70,
+        "unfav": 15,
+        "dk": 15,
+        "net": 55
+      },
+      {
+        "id": "mod",
+        "label": "Moderate",
+        "family": "Ideology",
+        "fav": 38,
+        "unfav": 36,
+        "dk": 26,
+        "net": 2
+      },
+      {
+        "id": "cons",
+        "label": "Conservative",
+        "family": "Ideology",
+        "fav": 11,
+        "unfav": 75,
+        "dk": 14,
+        "net": -64
+      },
+      {
+        "id": "union_yes",
+        "label": "Union HH \u2014 Yes",
+        "family": "Union HH",
+        "fav": 50,
+        "unfav": 37,
+        "dk": 13,
+        "net": 13
+      },
+      {
+        "id": "union_no",
+        "label": "Union HH \u2014 No",
+        "family": "Union HH",
+        "fav": 38,
+        "unfav": 40,
+        "dk": 22,
+        "net": -2
+      },
+      {
+        "id": "nyc",
+        "label": "NYC",
+        "family": "Region",
+        "fav": 57,
+        "unfav": 31,
+        "dk": 12,
+        "net": 26
+      },
+      {
+        "id": "suburbs",
+        "label": "Suburbs",
+        "family": "Region",
+        "fav": 30,
+        "unfav": 53,
+        "dk": 17,
+        "net": -23
+      },
+      {
+        "id": "upstate",
+        "label": "Upstate",
+        "family": "Region",
+        "fav": 32,
+        "unfav": 39,
+        "dk": 29,
+        "net": -7
+      },
+      {
+        "id": "white",
+        "label": "White",
+        "family": "Ethnicity",
+        "fav": 35,
+        "unfav": 43,
+        "dk": 21,
+        "net": -8
+      },
+      {
+        "id": "black",
+        "label": "Black / Afr Amer",
+        "family": "Ethnicity",
+        "fav": 54,
+        "unfav": 25,
+        "dk": 21,
+        "net": 29
+      },
+      {
+        "id": "latino",
+        "label": "Latino",
+        "family": "Ethnicity",
+        "fav": 50,
+        "unfav": 40,
+        "dk": 10,
+        "net": 10
+      },
+      {
+        "id": "age_18_34",
+        "label": "18\u201334",
+        "family": "Age",
+        "fav": 51,
+        "unfav": 27,
+        "dk": 22,
+        "net": 24
+      },
+      {
+        "id": "age_35_54",
+        "label": "35\u201354",
+        "family": "Age",
+        "fav": 38,
+        "unfav": 38,
+        "dk": 24,
+        "net": 0
+      },
+      {
+        "id": "age_55",
+        "label": "55+",
+        "family": "Age",
+        "fav": 39,
+        "unfav": 47,
+        "dk": 13,
+        "net": -8
+      },
+      {
+        "id": "cath",
+        "label": "Catholic",
+        "family": "Religion",
+        "fav": 30,
+        "unfav": 57,
+        "dk": 13,
+        "net": -27
+      },
+      {
+        "id": "jewish",
+        "label": "Jewish",
+        "family": "Religion",
+        "fav": 39,
+        "unfav": 52,
+        "dk": 9,
+        "net": -13
+      },
+      {
+        "id": "prot",
+        "label": "Protestant / Christian",
+        "family": "Religion",
+        "fav": 40,
+        "unfav": 34,
+        "dk": 26,
+        "net": 6
+      },
+      {
+        "id": "relig_other",
+        "label": "Other religion",
+        "family": "Religion",
+        "fav": 54,
+        "unfav": 24,
+        "dk": 22,
+        "net": 30
+      },
+      {
+        "id": "inc_lt50",
+        "label": "< $50K",
+        "family": "Income",
+        "fav": 36,
+        "unfav": 33,
+        "dk": 30,
+        "net": 3
+      },
+      {
+        "id": "inc_50_100",
+        "label": "$50K\u2013$100K",
+        "family": "Income",
+        "fav": 39,
+        "unfav": 39,
+        "dk": 22,
+        "net": 0
+      },
+      {
+        "id": "inc_100p",
+        "label": "$100K+",
+        "family": "Income",
+        "fav": 50,
+        "unfav": 41,
+        "dk": 9,
+        "net": 9
+      }
+    ],
+    "missing_cuts": [
+      "Asian / Chinese / Korean / Filipino / South Asian",
+      "Women \u00d7 Moderate",
+      "Women \u00d7 NYC",
+      "Moderate \u00d7 NYC",
+      "Women \u00d7 Moderate \u00d7 NYC",
+      "Asian \u00d7 NYC"
+    ],
+    "priority_signals": [
+      {
+        "id": "women",
+        "why": "Published cut only: women 39% fav / 33% unfav / 28% DK; men 43 / 48 / 9. Women show higher DK and lower unfav than men\u2014not evidence they prefer a Republican, and not a Women\u00d7Moderate or Women\u00d7NYC cell.",
+        "fav": 39,
+        "unfav": 33,
+        "dk": 28
+      },
+      {
+        "id": "moderates",
+        "why": "Published cut only: moderates 38% fav / 36% unfav / 26% DK. Near balance with sizable DK. Does not show how NYC moderates or moderate women rate AOC.",
+        "fav": 38,
+        "unfav": 36,
+        "dk": 26
+      },
+      {
+        "id": "ind",
+        "why": "Published cut only: Ind/Other 30% fav / 39% unfav / 31% DK (net underwater). Statewide registered voters\u2014not a Senate ballot.",
+        "fav": 30,
+        "unfav": 39,
+        "dk": 31
+      },
+      {
+        "id": "nyc-caveat",
+        "why": "Published cut only: NYC 57% fav / 31% unfav / 12% DK. Stronger than statewide. Subgroup softness inside NYC is not measured here.",
+        "fav": 57,
+        "unfav": 31,
+        "dk": 12
+      }
+    ],
+    "families": [
+      "Overall",
+      "Party",
+      "Gender",
+      "Ideology",
+      "Union HH",
+      "Region",
+      "Ethnicity",
+      "Age",
+      "Religion",
+      "Income"
+    ]
+  },
+  "issues": {
+    "question": "Top priority for Governor/Legislature 2027 (Q19\u2013Q26) + single most (Q27)",
+    "for_messaging": [
+      {
+        "issue": "Everyday expenses (utility, food, insurance)",
+        "top_total": 84,
+        "top_mod": 86,
+        "top_female": 85,
+        "top_nyc": 84,
+        "single_most_total": 44
+      },
+      {
+        "issue": "Make New Yorkers safer",
+        "top_total": 63,
+        "top_mod": 66,
+        "top_female": 64,
+        "top_nyc": 68,
+        "single_most_total": 11
+      },
+      {
+        "issue": "Lower taxes middle/working class",
+        "top_total": 70,
+        "top_mod": 74,
+        "top_female": 72,
+        "top_nyc": 66,
+        "single_most_total": 16
+      },
+      {
+        "issue": "Affordable housing supply",
+        "top_total": 56,
+        "top_mod": 54,
+        "top_female": 56,
+        "top_nyc": 66,
+        "single_most_total": 11
+      }
+    ]
+  },
+  "mamdani_fav": {
+    "total": {
+      "fav": 48,
+      "unfav": 38,
+      "dk": 14
+    },
+    "nyc": {
+      "fav": 69,
+      "unfav": 24,
+      "dk": 8
+    },
+    "mod": {
+      "fav": 46,
+      "unfav": 37,
+      "dk": 16
+    },
+    "female": {
+      "fav": 48,
+      "unfav": 32,
+      "dk": 19
+    }
+  }
+}

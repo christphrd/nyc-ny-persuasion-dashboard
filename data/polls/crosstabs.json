@@ -1,0 +1,640 @@
+{
+  "meta": {
+    "title": "Published open-source crosstabs for persuasion",
+    "rule": "Only cells with cell_status=published appear as numbers. Requested intersections that are not in open releases are listed with cell_status=not_published.",
+    "hypothesis": "For 2028 Senate vs AOC: prioritize moderate NYC women (high DK / soft unfav on Siena) and non\u2013South Asian Asian Americans (AALDEF: South Asians 87% Mamdani; Chinese/Korean/Filipino more evenly divided\u2014exact % unpublished). Caveat from Documented reporting: young Chinese voters were often pulled by affordability/optimism toward Mamdani\u2014so Chinese is not uniformly soft.",
+    "secondary_sources": [
+      "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/"
+    ],
+    "persuasion_metrics": [
+      "favorable",
+      "unfavorable",
+      "don't know / no opinion",
+      "net (fav \u2212 unfav)"
+    ],
+    "unfavorability_note": "Unfavorability and DK are as important as favorability for targeting. Hard base = high fav + low unfav. Soft/persuadable = mid unfav + high DK, or already elevated unfav without maxing out. Example: Siena women 39/33/28 vs men 43/48/9 \u2014 women are not more anti-AOC; they are less decided."
+  },
+  "cells": [
+    {
+      "id": "aaldef-asian-mayor-vote",
+      "source": "AALDEF/AAF 2025 NYC Asian American Exit Poll",
+      "source_url": "https://www.aaldef.org/press-release/2025-nyc-asian-american-exit-poll-asian-american-voters-favored-mamdani-cited-economy-as-most/",
+      "as_of": "2025-11-05",
+      "universe": "NYC Asian American Election Day exit poll respondents (n=1,268)",
+      "dimensions": {
+        "group": "Asian American (all)",
+        "metric": "Mayor vote"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Mamdani",
+          "pct": 49.1
+        },
+        {
+          "choice": "Cuomo",
+          "pct": 33.8
+        }
+      ],
+      "notes": "Remaining share includes Sliwa/others/undisclosed in press toplines.",
+      "also_reported_at": "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/"
+    },
+    {
+      "id": "aaldef-south-asian-mayor-vote",
+      "source": "AALDEF/AAF 2025 NYC Asian American Exit Poll",
+      "source_url": "https://www.aaldef.org/press-release/2025-nyc-asian-american-exit-poll-asian-american-voters-favored-mamdani-cited-economy-as-most/",
+      "as_of": "2025-11-05",
+      "universe": "NYC Asian American exit poll \u2014 South Asian subgroup",
+      "dimensions": {
+        "ethnicity": "South Asian",
+        "metric": "Mayor vote"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Mamdani",
+          "pct": 87.2
+        },
+        {
+          "choice": "Cuomo",
+          "pct": 9.6
+        }
+      ],
+      "also_reported_at": "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/"
+    },
+    {
+      "id": "aaldef-chinese-mayor-vote",
+      "source": "AALDEF/AAF 2025 (secondary reporting)",
+      "source_url": "https://nextshark.com/nyc-asian-american-voters-exit-poll-mamdani",
+      "as_of": "2025-11-14",
+      "universe": "NYC Asian American exit poll \u2014 Chinese subgroup",
+      "dimensions": {
+        "ethnicity": "Chinese",
+        "metric": "Mayor vote"
+      },
+      "cell_status": "not_published",
+      "values": [],
+      "qualitative": "Chinese, Korean, and Filipino voters were more evenly divided between Mamdani and Cuomo than South Asians (exact percents not released in public toplines).",
+      "nearest_published": [
+        "aaldef-asian-mayor-vote",
+        "aaldef-south-asian-mayor-vote"
+      ],
+      "also_reported_at": "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/"
+    },
+    {
+      "id": "aaldef-korean-mayor-vote",
+      "source": "AALDEF/AAF 2025 (secondary reporting)",
+      "source_url": "https://nextshark.com/nyc-asian-american-voters-exit-poll-mamdani",
+      "as_of": "2025-11-14",
+      "universe": "NYC Asian American exit poll \u2014 Korean subgroup",
+      "dimensions": {
+        "ethnicity": "Korean",
+        "metric": "Mayor vote"
+      },
+      "cell_status": "not_published",
+      "values": [],
+      "qualitative": "Described as more evenly divided between Mamdani and Cuomo; exact percents not in public toplines.",
+      "nearest_published": [
+        "aaldef-asian-mayor-vote"
+      ]
+    },
+    {
+      "id": "aaldef-filipino-mayor-vote",
+      "source": "AALDEF/AAF 2025 (secondary reporting)",
+      "source_url": "https://nextshark.com/nyc-asian-american-voters-exit-poll-mamdani",
+      "as_of": "2025-11-14",
+      "universe": "NYC Asian American exit poll \u2014 Filipino subgroup",
+      "dimensions": {
+        "ethnicity": "Filipino",
+        "metric": "Mayor vote"
+      },
+      "cell_status": "not_published",
+      "values": [],
+      "qualitative": "Described as more evenly divided between Mamdani and Cuomo; exact percents not in public toplines.",
+      "nearest_published": [
+        "aaldef-asian-mayor-vote"
+      ]
+    },
+    {
+      "id": "aaldef-chinese-public-safety",
+      "source": "AALDEF/AAF 2025",
+      "source_url": "https://www.aaldef.org/press-release/2025-nyc-asian-american-exit-poll-asian-american-voters-favored-mamdani-cited-economy-as-most/",
+      "as_of": "2025-11-05",
+      "universe": "Chinese \u00d7 public safety issue priority",
+      "dimensions": {
+        "ethnicity": "Chinese",
+        "issue": "Public safety"
+      },
+      "cell_status": "not_published",
+      "values": [],
+      "qualitative": "Ethnicity \u00d7 issue cells not released in public toplines. Use all-Asian issue rates and Cuomo\u00d7safety association as nearest cuts.",
+      "nearest_published": [
+        "aaldef-issues-overall",
+        "aaldef-issues-by-vote"
+      ]
+    },
+    {
+      "id": "aaldef-issues-overall",
+      "source": "AALDEF/AAF 2025 NYC Asian American Exit Poll",
+      "source_url": "https://www.aaldef.org/press-release/2025-nyc-asian-american-exit-poll-asian-american-voters-favored-mamdani-cited-economy-as-most/",
+      "as_of": "2025-11-05",
+      "universe": "NYC Asian American exit poll; multiple issues allowed",
+      "dimensions": {
+        "group": "Asian American (all)",
+        "metric": "Top issues"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Economy / jobs (affordability)",
+          "pct": 50.2
+        },
+        {
+          "choice": "Public safety",
+          "pct": 31.9
+        },
+        {
+          "choice": "Democracy",
+          "pct": 28.0
+        },
+        {
+          "choice": "Housing",
+          "pct": 25.2
+        },
+        {
+          "choice": "Healthcare",
+          "pct": 25.2
+        }
+      ],
+      "also_reported_at": "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/"
+    },
+    {
+      "id": "aaldef-issues-by-vote",
+      "source": "AALDEF/AAF 2025 NYC Asian American Exit Poll",
+      "source_url": "https://www.aaldef.org/press-release/2025-nyc-asian-american-exit-poll-asian-american-voters-favored-mamdani-cited-economy-as-most/",
+      "as_of": "2025-11-05",
+      "universe": "Issue priority \u00d7 mayor vote (directional; exact % by candidate not fully released)",
+      "dimensions": {
+        "issue": "Public safety / housing / democracy",
+        "metric": "Associated with vote"
+      },
+      "cell_status": "published",
+      "values": [],
+      "qualitative": "Economy/jobs and healthcare mattered across vote choice. Cuomo voters significantly more likely to cite public safety. Democracy and housing played a larger role for Mamdani voters.",
+      "also_reported_at": "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/"
+    },
+    {
+      "id": "aaldef-trump24-to-mayor",
+      "source": "AALDEF/AAF 2025 NYC Asian American Exit Poll",
+      "source_url": "https://www.aaldef.org/press-release/2025-nyc-asian-american-exit-poll-asian-american-voters-favored-mamdani-cited-economy-as-most/",
+      "as_of": "2025-11-05",
+      "universe": "Asian American exit respondents who voted Trump in 2024",
+      "dimensions": {
+        "prior_vote": "Trump 2024",
+        "metric": "Mayor vote"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Cuomo",
+          "pct": 65
+        },
+        {
+          "choice": "Mamdani",
+          "pct": 20
+        }
+      ],
+      "also_reported_at": "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/"
+    },
+    {
+      "id": "aaldef-harris24-to-mayor",
+      "source": "AALDEF/AAF 2025 NYC Asian American Exit Poll",
+      "source_url": "https://www.aaldef.org/press-release/2025-nyc-asian-american-exit-poll-asian-american-voters-favored-mamdani-cited-economy-as-most/",
+      "as_of": "2025-11-05",
+      "universe": "Asian American exit respondents who voted Harris in 2024",
+      "dimensions": {
+        "prior_vote": "Harris 2024",
+        "metric": "Mayor vote"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Mamdani",
+          "pct": 75
+        }
+      ],
+      "notes": "Press: nearly three-quarters of 2024 Harris voters backed Mamdani."
+    },
+    {
+      "id": "nbc-women-mayor",
+      "source": "NBC News Decision Desk exit poll \u2014 2025 NYC Mayor",
+      "source_url": "https://www.nbcnews.com/politics/2025-elections/new-york-city-mayor-results",
+      "as_of": "2025-11-04",
+      "universe": "NYC general election voters (women 55% of sample)",
+      "dimensions": {
+        "gender": "Female",
+        "metric": "Mayor vote",
+        "geo": "NYC"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Mamdani",
+          "pct": 50
+        },
+        {
+          "choice": "Cuomo",
+          "pct": 43
+        },
+        {
+          "choice": "Sliwa",
+          "pct": 6
+        }
+      ]
+    },
+    {
+      "id": "nbc-men-mayor",
+      "source": "NBC News Decision Desk exit poll \u2014 2025 NYC Mayor",
+      "source_url": "https://www.nbcnews.com/politics/2025-elections/new-york-city-mayor-results",
+      "as_of": "2025-11-04",
+      "universe": "NYC general election voters (men 44% of sample)",
+      "dimensions": {
+        "gender": "Male",
+        "metric": "Mayor vote",
+        "geo": "NYC"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Mamdani",
+          "pct": 50
+        },
+        {
+          "choice": "Cuomo",
+          "pct": 41
+        },
+        {
+          "choice": "Sliwa",
+          "pct": 8
+        }
+      ]
+    },
+    {
+      "id": "nbc-moderate-mayor",
+      "source": "NBC News Decision Desk exit poll \u2014 2025 NYC Mayor",
+      "source_url": "https://www.nbcnews.com/politics/2025-elections/new-york-city-mayor-results",
+      "as_of": "2025-11-04",
+      "universe": "NYC voters self-described Moderate (33% of sample)",
+      "dimensions": {
+        "ideology": "Moderate",
+        "metric": "Mayor vote",
+        "geo": "NYC"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Mamdani",
+          "pct": 36
+        },
+        {
+          "choice": "Cuomo",
+          "pct": 55
+        },
+        {
+          "choice": "Sliwa",
+          "pct": 7
+        }
+      ]
+    },
+    {
+      "id": "nbc-women-moderate-mayor",
+      "source": "NBC News Decision Desk exit poll \u2014 2025 NYC Mayor",
+      "source_url": "https://www.nbcnews.com/politics/2025-elections/new-york-city-mayor-results",
+      "as_of": "2025-11-04",
+      "universe": "Women \u00d7 Moderate \u00d7 NYC mayor vote",
+      "dimensions": {
+        "gender": "Female",
+        "ideology": "Moderate",
+        "metric": "Mayor vote",
+        "geo": "NYC"
+      },
+      "cell_status": "not_published",
+      "values": [],
+      "qualitative": "Three-way Women\u00d7Moderate\u00d7vote cell not shown in NBC public tables. Nearest published: Moderates (Cuomo 55 / Mamdani 36 / Sliwa 7) and Independent women (Cuomo 48 / Mamdani 42 / Sliwa 9).",
+      "nearest_published": [
+        "nbc-moderate-mayor",
+        "nbc-independent-women-mayor",
+        "nbc-women-45plus-mayor"
+      ]
+    },
+    {
+      "id": "nbc-independent-women-mayor",
+      "source": "NBC News Decision Desk exit poll \u2014 2025 NYC Mayor",
+      "source_url": "https://www.nbcnews.com/politics/2025-elections/new-york-city-mayor-results",
+      "as_of": "2025-11-04",
+      "universe": "Independent women (12% of sample)",
+      "dimensions": {
+        "gender": "Female",
+        "party": "Independent",
+        "metric": "Mayor vote",
+        "geo": "NYC"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Mamdani",
+          "pct": 42
+        },
+        {
+          "choice": "Cuomo",
+          "pct": 48
+        },
+        {
+          "choice": "Sliwa",
+          "pct": 9
+        }
+      ],
+      "notes": "Useful proxy near the moderate-women hypothesis when Women\u00d7Moderate is unpublished."
+    },
+    {
+      "id": "nbc-women-45plus-mayor",
+      "source": "NBC News Decision Desk exit poll \u2014 2025 NYC Mayor",
+      "source_url": "https://www.nbcnews.com/politics/2025-elections/new-york-city-mayor-results",
+      "as_of": "2025-11-04",
+      "universe": "Women by age",
+      "dimensions": {
+        "gender": "Female",
+        "age": "45+",
+        "metric": "Mayor vote",
+        "geo": "NYC"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Women 45-64 \u2014 Mamdani",
+          "pct": 43
+        },
+        {
+          "choice": "Women 45-64 \u2014 Cuomo",
+          "pct": 48
+        },
+        {
+          "choice": "Women 45-64 \u2014 Sliwa",
+          "pct": 8
+        },
+        {
+          "choice": "Women 65+ \u2014 Mamdani",
+          "pct": 36
+        },
+        {
+          "choice": "Women 65+ \u2014 Cuomo",
+          "pct": 57
+        },
+        {
+          "choice": "Women 65+ \u2014 Sliwa",
+          "pct": 7
+        }
+      ],
+      "notes": "Contrast: Women 18-29 went Mamdani 84 / Cuomo 12 / Sliwa 3."
+    },
+    {
+      "id": "nbc-asian-mayor",
+      "source": "NBC News Decision Desk exit poll \u2014 2025 NYC Mayor",
+      "source_url": "https://www.nbcnews.com/politics/2025-elections/new-york-city-mayor-results",
+      "as_of": "2025-11-04",
+      "universe": "Asian voters (10% of sample)",
+      "dimensions": {
+        "race": "Asian",
+        "metric": "Mayor vote",
+        "geo": "NYC"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Mamdani",
+          "pct": 62
+        },
+        {
+          "choice": "Cuomo",
+          "pct": 32
+        },
+        {
+          "choice": "Sliwa",
+          "pct": 6
+        }
+      ],
+      "notes": "Differs from AALDEF Asian sample (49% Mamdani)\u2014different methodology/universe; both cited."
+    },
+    {
+      "id": "siena-aoc-overall",
+      "source": "Siena Research Institute New York Poll",
+      "source_url": "https://sri.siena.edu/wp-content/uploads/2026/12/Siena-New-York-Poll-December-2026-Press-Release.pdf",
+      "as_of": "2026-12-08",
+      "universe": "NYS registered voters (n=877), Nov 30\u2013Dec 4 2026, MoE \u00b14.1",
+      "dimensions": {
+        "metric": "AOC favorability"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Favorable",
+          "pct": 41
+        },
+        {
+          "choice": "Unfavorable",
+          "pct": 40
+        },
+        {
+          "choice": "DK / no opinion",
+          "pct": 19
+        }
+      ]
+    },
+    {
+      "id": "siena-aoc-by-party",
+      "source": "Siena Research Institute / press secondary",
+      "source_url": "https://nypost.com/2026/12/08/us-news/aoc-still-wildly-popular-with-dems-in-ny-poll-shows-boosting-her-chances-at-replacing-schumer/",
+      "as_of": "2026-12-08",
+      "universe": "NYS registered voters by party",
+      "dimensions": {
+        "metric": "AOC favorability",
+        "cut": "party"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Democrats \u2014 Favorable",
+          "pct": 64
+        },
+        {
+          "choice": "Democrats \u2014 Unfavorable",
+          "pct": 21
+        },
+        {
+          "choice": "Independents \u2014 Favorable",
+          "pct": 30
+        },
+        {
+          "choice": "Independents \u2014 Unfavorable",
+          "pct": 39
+        },
+        {
+          "choice": "Republicans \u2014 Unfavorable",
+          "pct": 77
+        }
+      ]
+    },
+    {
+      "id": "siena-aoc-by-region",
+      "source": "Siena Research Institute (secondary reporting)",
+      "source_url": "https://nymag.com/intelligencer/article/aocs-progressive-allies-expect-a-transformative-senator.html",
+      "as_of": "2026-12-08",
+      "universe": "NYS registered voters by region",
+      "dimensions": {
+        "metric": "AOC favorability",
+        "cut": "region"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "NYC \u2014 Favorable",
+          "pct": 57
+        },
+        {
+          "choice": "Suburbs \u2014 Favorable",
+          "pct": 30
+        },
+        {
+          "choice": "Suburbs \u2014 Unfavorable",
+          "pct": 43
+        },
+        {
+          "choice": "Upstate \u2014 Favorable",
+          "pct": 32
+        },
+        {
+          "choice": "Upstate \u2014 Unfavorable",
+          "pct": 39
+        }
+      ]
+    },
+    {
+      "id": "siena-aoc-women-moderate-nyc",
+      "source": "Siena Research Institute December 2026",
+      "source_url": "https://sri.siena.edu/",
+      "as_of": "2026-12-08",
+      "universe": "Women \u00d7 Moderate \u00d7 NYC \u00d7 AOC fav",
+      "dimensions": {
+        "gender": "Female",
+        "ideology": "Moderate",
+        "geo": "NYC",
+        "metric": "AOC favorability"
+      },
+      "cell_status": "not_published",
+      "values": [],
+      "qualitative": "Full SNY crosstab workbook may contain gender/ideology/region cells; this exact four-way intersection is not in the press release. Nearest: NYC fav 57%, Independents 30/39, party and region cuts above. Check www.Siena.edu/SRI/SNY for downloadable crosstabs.",
+      "nearest_published": [
+        "siena-aoc-overall",
+        "siena-aoc-by-party",
+        "siena-aoc-by-region"
+      ]
+    },
+    {
+      "id": "siena-mamdani-statewide",
+      "source": "Siena Research Institute New York Poll",
+      "source_url": "https://sri.siena.edu/wp-content/uploads/2026/12/Siena-New-York-Poll-December-2026-Press-Release.pdf",
+      "as_of": "2026-12-08",
+      "universe": "NYS registered voters",
+      "dimensions": {
+        "metric": "Mamdani favorability"
+      },
+      "cell_status": "published",
+      "values": [
+        {
+          "choice": "Favorable",
+          "pct": 48
+        },
+        {
+          "choice": "Unfavorable",
+          "pct": 38
+        }
+      ],
+      "notes": "Among Democrats: 68 favorable / 18 unfavorable."
+    },
+    {
+      "id": "documented-youth-chinese",
+      "source": "Documented (reporting on AALDEF/AAF exit poll + Election Day interviews)",
+      "source_url": "https://documentedny.com/2025/11/06/nyc-asian-american-voters-mamdani/",
+      "as_of": "2025-11-06",
+      "universe": "Qualitative: young Chinese NYC voters on Election Day",
+      "dimensions": {
+        "ethnicity": "Chinese",
+        "age": "young / first-time",
+        "metric": "motivation"
+      },
+      "cell_status": "published",
+      "values": [],
+      "qualitative": "Young Chinese voters interviewed cited Mamdani\u2019s affordability message and optimism as reasons they voted (some first-time). Not a quantified crosstab\u2014directional only."
+    }
+  ],
+  "messaging_implications": [
+    {
+      "id": "safety-cuomo-asian",
+      "title": "Public safety separates Cuomo-leaning Asian voters",
+      "based_on": [
+        "aaldef-issues-by-vote",
+        "aaldef-issues-overall"
+      ],
+      "text": "Among Asian exit respondents, safety was the #2 issue (31.9%) and was significantly more cited by Cuomo voters. A 2029 Republican message in Chinese-dense, high Cuomo+Sliwa ADs should lead with order and quality of life\u2014without needing unpublished Chinese\u00d7safety percents."
+    },
+    {
+      "id": "affordability-shared",
+      "title": "Affordability is shared\u2014don't cede it",
+      "based_on": [
+        "aaldef-issues-overall",
+        "aaldef-issues-by-vote"
+      ],
+      "text": "Economy/jobs was the top Asian issue (50.2%) across candidates. Housing skewed more to Mamdani. Compete on cost of living and taxes; avoid adopting a rent-freeze brand that reads as Mamdani's lane."
+    },
+    {
+      "id": "moderate-women-nyc",
+      "title": "Moderate / independent women in NYC are a soft progressive pool",
+      "based_on": [
+        "nbc-moderate-mayor",
+        "nbc-independent-women-mayor",
+        "nbc-women-45plus-mayor",
+        "nbc-women-moderate-mayor"
+      ],
+      "text": "Moderates preferred Cuomo 55\u201336. Independent women preferred Cuomo 48\u201342. Women 45+ preferred Cuomo. Women\u00d7Moderate exact cell is unpublished\u2014use these nearest cuts. For 2028/2029, treat older/moderate/independent NYC women as a persuasion priority alongside Chinese-dense geographies."
+    },
+    {
+      "id": "chinese-not-monolith",
+      "title": "Chinese / Korean / Filipino \u2260 South Asian",
+      "based_on": [
+        "aaldef-south-asian-mayor-vote",
+        "aaldef-chinese-mayor-vote",
+        "aaldef-asian-mayor-vote"
+      ],
+      "text": "South Asians were 87% Mamdani. Chinese/Korean/Filipino were described as more evenly divided (exact % unpublished). Do not run one pan-Asian message; prioritize Chinese-dense ADs that already showed high Cuomo+Sliwa shares in 2025."
+    },
+    {
+      "id": "aoc-outside-base",
+      "title": "AOC is split statewide; softer outside Dems and outside NYC",
+      "based_on": [
+        "siena-aoc-overall",
+        "siena-aoc-by-party",
+        "siena-aoc-by-region"
+      ],
+      "text": "AOC is 41\u201340 overall, strong with Democrats (64\u201321) and NYC (57 fav), underwater with Republicans and softer with independents and suburbs/upstate. A Senate Republican path stresses independents + non-NYC + moderate messaging; NYC Chinese/moderate-women work is additive, not sufficient alone."
+    },
+    {
+      "id": "chinese-youth-caveat",
+      "title": "Chinese is not one bloc\u2014age matters",
+      "based_on": [
+        "aaldef-asian-mayor-vote",
+        "documented-youth-chinese"
+      ],
+      "text": "Documented (citing AALDEF/AAF) notes young Chinese voters drawn to Mamdani on affordability and optimism. Geography targeting in Chinese-dense ADs should segment older/safety-oriented vs youth/affordability\u2014and the vendor poll must cut Chinese \u00d7 age \u00d7 AOC fav."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "mamdani_2025_mayor": {
+    "source": "NYC Campaign Finance Board Candidate Summary",
+    "source_url": "https://www.nyccfb.info/vsapps/CandidateSummary.aspx?as_cand_id=2899&as_election_cycle=2025",
+    "as_of": "2026-12-11",
+    "office": "NYC Mayor 2025",
+    "private_funds": 4051115,
+    "public_funds": 13145508,
+    "total_receipts": 17196623,
+    "total_disbursements": 16538094,
+    "estimated_balance": 658529,
+    "contributors": 40824,
+    "contributions_from_nyc": 2542426,
+    "contributions_outside_nyc": 1479776,
+    "notes": "CFB post-election reporting also highlights very high contribution count and low average contribution (~$75 in post-election report analysis)."
+  },
+  "aoc_senate_fec": {
+    "source": "FEC candidate overview S8NY00413 / Friends of Alexandria Ocasio-Cortez C00639591",
+    "source_url": "https://www.fec.gov/data/candidate/S8NY00413/",
+    "as_of": "2026-11-23",
+    "coverage": "2025-01-01 to 2026-11-23",
+    "office": "US Senate NY",
+    "total_receipts": 39663100.74,
+    "total_contributions": 38630481.88,
+    "individual_contributions": 38580431.88,
+    "itemized_individual": 13394181.37,
+    "unitemized_individual": 25186250.51,
+    "total_disbursements": 26796926.27,
+    "operating_expenditures": 24678218.37,
+    "cash_on_hand": 16600821.35,
+    "notes": "Large small-dollar footprint via high unitemized share. Figures as filed; may update after later FEC disclosures."
+  }
+}
